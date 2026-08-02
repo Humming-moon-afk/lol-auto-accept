@@ -1,10 +1,16 @@
+from datetime import datetime
 import os
-import time
 import requests
+import time
 import urllib3
 
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+def print_banner():
+    print("=" * 50)
+    print("LoL Auto-Accept Bot")
+    print("Waiting for Queue Pop")
+    print("=" * 50)
 
 LOCKFILE_PATH = r"E:\Riot Games\League of Legends\lockfile"
 
@@ -22,9 +28,8 @@ def get_lcu_credentials():
         return None, None
 
 def start_auto_accept():
-    
-    print("Auto-Accept Bot gestartet! Läuft im Hintergrund...")
-    print("Drücke Strg + C im Terminal, um abzubrechen.\n")
+    print_banner()
+   
 
     while True:
         port, password = get_lcu_credentials()
